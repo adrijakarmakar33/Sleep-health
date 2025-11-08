@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Logged Out</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <style>
+        body {
+            background: #f6faff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 98vh;
+            margin: 0;
+        }
+        .logout-card {
+            background: #fff;
+            padding: 2.5em 2em;
+            border-radius: 16px;
+            box-shadow: 0 6px 32px 0 rgba(25,118,210,0.12);
+            text-align: center;
+        }
+        .logout-card h1 {
+            color: #1976d2;
+            margin-bottom: 1.2em;
+        }
+        .logout-card a {
+            color: #1976d2;
+            font-weight: 500;
+            text-decoration: none;
+            padding: .6em 1.6em;
+            border-radius: 8px;
+            background: #eef6fc;
+        }
+        .logout-card a:hover {
+            background: #1976d2;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="logout-card">
+        <h1>You have been logged out.</h1>
+        <a href="{{ url_for('login') }}">Login again</a>
+    </div>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Logged Out</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <style>
+        body {
+            background: #f6faff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 98vh;
+            margin: 0;
+        }
+        .logout-card {
+            background: #fff;
+            padding: 2.5em 2em;
+            border-radius: 16px;
+            box-shadow: 0 6px 32px 0 rgba(25,118,210,0.12);
+            text-align: center;
+        }
+        .logout-card h1 {
+            color: #1976d2;
+            margin-bottom: 1.2em;
+        }
+        .logout-card a {
+            color: #1976d2;
+            font-weight: 500;
+            text-decoration: none;
+            padding: .6em 1.6em;
+            border-radius: 8px;
+            background: #eef6fc;
+        }
+        .logout-card a:hover {
+            background: #1976d2;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="logout-card">
+        <h1>You have been logged out.</h1>
+        <a href="{{ url_for('login') }}">Login again</a>
+    </div>
+</body>
+</html>

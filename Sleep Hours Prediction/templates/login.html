@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <style>
+        .login-card {
+            background: #fff;
+            max-width: 400px;
+            margin: 60px auto;
+            box-shadow: 0 10px 32px rgba(25, 118, 210, 0.15);
+            border-radius: 18px;
+            padding: 2.5em 2.3em;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .login-card h1 {
+            color: #1976d2;
+            margin-bottom: .7em;
+            font-weight: 700;
+        }
+        .login-icon {
+            background: #1976d2;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            font-size: 2.1em;
+            color: #fff;
+        }
+        .login-form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: .3em;
+        }
+        .login-form input {
+            width: 100%;
+            padding: 0.60em;
+            border-radius: 7px;
+            border: 1px solid #b3c6e1;
+            margin-bottom: 1.2em;
+            font-size: 1em;
+        }
+        .password-wrapper {
+            position: relative;
+        }
+        .password-wrapper input {
+            padding-right: 100px;
+        }
+       .eye-icon {
+            position: absolute;
+            right: 4px;
+            top: 33%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #090a0aff;
+            font-size: 1.19em;
+        }
+        
+        .login-form input[type="text"],
+        .login-form input[type="password"] {
+            width: 100%;
+            padding: 0.60em;
+            border-radius: 7px;
+            border: 1px solid #b3c6e1;
+            margin-bottom: 1.2em;
+            font-size: 1em;
+            box-sizing: border-box; /* Ensures same size even with eye icon */
+}
+
+        .login-form input[type=submit]:hover {
+            background: #1256a3;
+        }
+        .credential-info {
+            font-size: .97em;
+            background: #f3f9ff;
+            border-radius: 8px;
+            padding: .8em 1em;
+            margin-top: 1.2em;
+            width: 100%;
+        }
+        .credential-info b {
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="login-icon">
+            &#128274; <!-- Unicode lock icon -->
+        </div>
+        <h1>Login</h1>
+        {% if error %}
+            <p style="color:#d50000; text-align:center;">{{ error }}</p>
+        {% endif %}
+        <form method="post" class="login-form">
+            <label for="username">Username:</label>
+            <input type="text" name="username" id="username" required>
+            <label for="password">Password:</label>
+            <div class="password-wrapper">
+                <input type="password" name="password" id="password" required>
+                <span class="eye-icon" id="togglePassword">&#128065;</span>
+            </div>
+            <input type="submit" value="Login">
+        </form>
+        <div class="credential-info">
+            <b>Use these credentials:</b><br>
+            Username: <code>admin</code><br>
+            Password: <code>password</code>
+        </div>
+    </div>
+    <script>
+        const password = document.getElementById('password');
+        const togglePassword = document.getElementById('togglePassword');
+        togglePassword.addEventListener('click', function() {
+            // toggle the type attribute
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            // optionally change the color or icon here
+            this.style.color = type === 'text' ? '#1256a3' : '#1976d2';
+        });
+    </script>
+</body>
+</html>
